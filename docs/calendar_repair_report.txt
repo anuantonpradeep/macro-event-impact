@@ -1,0 +1,22 @@
+raw calendar rows: 83,427
+events in window before price check: {'NFP': 28, 'US_CPI': 27, 'FOMC_RATE': 18}
+DROPPED (no gold price bar at release time, market closed): NFP 2023-04-07 08:30:00-04:00
+events kept: 72  by type: {'NFP': 27, 'US_CPI': 27, 'FOMC_RATE': 18}
+time_source: {'rule_from_official_schedule': 54, 'recorded_and_verified': 18}
+window rows with a recorded time: 18; +03:30 reading matches official NY time: 18
+
+median gold move in the release bar vs the average bar in the prior hour (x): {'FOMC_RATE': 7.1, 'NFP': 10.9, 'US_CPI': 9.6}
+
+PASS  hypothesis: recorded times read as +03:30 match official NY time (2023+, >=95%)  [18/18]
+PASS  no duplicate (event_type, release_utc)
+PASS  every event sits at its official New York time
+PASS  NFP is released Thursday or Friday  [{'Friday': 27}]
+PASS  NFP is about one per month before the price check (26 to 29)  [28]
+PASS  Fed decision is released Tuesday to Thursday  [{'Wednesday': 17, 'Thursday': 1}]
+PASS  every kept event has a gold price bar at its release time
+PASS  actual and forecast are numbers for every event  [missing: 0]
+PASS  market check: gold moves >= 2x normal in the release bar (FOMC_RATE)  [7.1x]
+PASS  market check: gold moves >= 2x normal in the release bar (NFP)  [10.9x]
+PASS  market check: gold moves >= 2x normal in the release bar (US_CPI)  [9.6x]
+
+11/11 tests passed

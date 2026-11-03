@@ -1,0 +1,73 @@
+event_id,event_type,event_name,release_ny,release_utc,time_source,actual,forecast,previous,surprise
+EVT0001,NFP,Non-Farm Employment Change,2023-01-06 08:30:00-05:00,2023-01-06 13:30:00+00:00,rule_from_official_schedule,223.0,200.0,256.0,23.0
+EVT0002,US_CPI,CPI m/m,2023-01-12 08:30:00-05:00,2023-01-12 13:30:00+00:00,rule_from_official_schedule,-0.1,-0.1,0.1,0.0
+EVT0003,FOMC_RATE,Federal Funds Rate,2023-02-01 14:00:00-05:00,2023-02-01 19:00:00+00:00,recorded_and_verified,4.75,4.75,4.5,0.0
+EVT0004,NFP,Non-Farm Employment Change,2023-02-03 08:30:00-05:00,2023-02-03 13:30:00+00:00,rule_from_official_schedule,517.0,193.0,260.0,324.0
+EVT0005,US_CPI,CPI m/m,2023-02-14 08:30:00-05:00,2023-02-14 13:30:00+00:00,rule_from_official_schedule,0.5,0.5,-0.1,0.0
+EVT0006,NFP,Non-Farm Employment Change,2023-03-10 08:30:00-05:00,2023-03-10 13:30:00+00:00,rule_from_official_schedule,311.0,224.0,504.0,87.0
+EVT0007,US_CPI,CPI m/m,2023-03-14 08:30:00-04:00,2023-03-14 12:30:00+00:00,rule_from_official_schedule,0.4,0.4,0.5,0.0
+EVT0008,FOMC_RATE,Federal Funds Rate,2023-03-22 14:00:00-04:00,2023-03-22 18:00:00+00:00,recorded_and_verified,5.0,5.0,4.75,0.0
+EVT0009,US_CPI,CPI m/m,2023-04-12 08:30:00-04:00,2023-04-12 12:30:00+00:00,rule_from_official_schedule,0.1,0.2,0.4,-0.1
+EVT0010,FOMC_RATE,Federal Funds Rate,2023-05-03 14:00:00-04:00,2023-05-03 18:00:00+00:00,recorded_and_verified,5.25,5.25,5.0,0.0
+EVT0011,NFP,Non-Farm Employment Change,2023-05-05 08:30:00-04:00,2023-05-05 12:30:00+00:00,rule_from_official_schedule,253.0,181.0,165.0,72.0
+EVT0012,US_CPI,CPI m/m,2023-05-10 08:30:00-04:00,2023-05-10 12:30:00+00:00,rule_from_official_schedule,0.4,0.4,0.1,0.0
+EVT0013,NFP,Non-Farm Employment Change,2023-06-02 08:30:00-04:00,2023-06-02 12:30:00+00:00,rule_from_official_schedule,339.0,193.0,294.0,146.0
+EVT0014,US_CPI,CPI m/m,2023-06-13 08:30:00-04:00,2023-06-13 12:30:00+00:00,rule_from_official_schedule,0.1,0.2,0.4,-0.1
+EVT0015,FOMC_RATE,Federal Funds Rate,2023-06-14 14:00:00-04:00,2023-06-14 18:00:00+00:00,recorded_and_verified,5.25,5.25,5.25,0.0
+EVT0016,NFP,Non-Farm Employment Change,2023-07-07 08:30:00-04:00,2023-07-07 12:30:00+00:00,rule_from_official_schedule,209.0,224.0,306.0,-15.0
+EVT0017,US_CPI,CPI m/m,2023-07-12 08:30:00-04:00,2023-07-12 12:30:00+00:00,rule_from_official_schedule,0.2,0.3,0.1,-0.09999999999999998
+EVT0018,FOMC_RATE,Federal Funds Rate,2023-07-26 14:00:00-04:00,2023-07-26 18:00:00+00:00,recorded_and_verified,5.5,5.5,5.25,0.0
+EVT0019,NFP,Non-Farm Employment Change,2023-08-04 08:30:00-04:00,2023-08-04 12:30:00+00:00,rule_from_official_schedule,187.0,205.0,185.0,-18.0
+EVT0020,US_CPI,CPI m/m,2023-08-10 08:30:00-04:00,2023-08-10 12:30:00+00:00,rule_from_official_schedule,0.2,0.2,0.2,0.0
+EVT0021,NFP,Non-Farm Employment Change,2023-09-01 08:30:00-04:00,2023-09-01 12:30:00+00:00,rule_from_official_schedule,187.0,169.0,157.0,18.0
+EVT0022,US_CPI,CPI m/m,2023-09-13 08:30:00-04:00,2023-09-13 12:30:00+00:00,rule_from_official_schedule,0.6,0.6,0.2,0.0
+EVT0023,FOMC_RATE,Federal Funds Rate,2023-09-20 14:00:00-04:00,2023-09-20 18:00:00+00:00,recorded_and_verified,5.5,5.5,5.5,0.0
+EVT0024,NFP,Non-Farm Employment Change,2023-10-06 08:30:00-04:00,2023-10-06 12:30:00+00:00,rule_from_official_schedule,336.0,171.0,227.0,165.0
+EVT0025,US_CPI,CPI m/m,2023-10-12 08:30:00-04:00,2023-10-12 12:30:00+00:00,rule_from_official_schedule,0.4,0.3,0.6,0.10000000000000003
+EVT0026,FOMC_RATE,Federal Funds Rate,2023-11-01 14:00:00-04:00,2023-11-01 18:00:00+00:00,recorded_and_verified,5.5,5.5,5.5,0.0
+EVT0027,NFP,Non-Farm Employment Change,2023-11-03 08:30:00-04:00,2023-11-03 12:30:00+00:00,rule_from_official_schedule,150.0,178.0,297.0,-28.0
+EVT0028,US_CPI,CPI m/m,2023-11-14 08:30:00-05:00,2023-11-14 13:30:00+00:00,rule_from_official_schedule,0.0,0.1,0.4,-0.1
+EVT0029,NFP,Non-Farm Employment Change,2023-12-08 08:30:00-05:00,2023-12-08 13:30:00+00:00,rule_from_official_schedule,199.0,184.0,150.0,15.0
+EVT0030,US_CPI,CPI m/m,2023-12-12 08:30:00-05:00,2023-12-12 13:30:00+00:00,rule_from_official_schedule,0.1,0.0,0.0,0.1
+EVT0031,FOMC_RATE,Federal Funds Rate,2023-12-13 14:00:00-05:00,2023-12-13 19:00:00+00:00,recorded_and_verified,5.5,5.5,5.5,0.0
+EVT0032,NFP,Non-Farm Employment Change,2024-01-05 08:30:00-05:00,2024-01-05 13:30:00+00:00,rule_from_official_schedule,216.0,168.0,173.0,48.0
+EVT0033,US_CPI,CPI m/m,2024-01-11 08:30:00-05:00,2024-01-11 13:30:00+00:00,rule_from_official_schedule,0.3,0.2,0.1,0.09999999999999998
+EVT0034,FOMC_RATE,Federal Funds Rate,2024-01-31 14:00:00-05:00,2024-01-31 19:00:00+00:00,recorded_and_verified,5.5,5.5,5.5,0.0
+EVT0035,NFP,Non-Farm Employment Change,2024-02-02 08:30:00-05:00,2024-02-02 13:30:00+00:00,rule_from_official_schedule,353.0,187.0,333.0,166.0
+EVT0036,US_CPI,CPI m/m,2024-02-13 08:30:00-05:00,2024-02-13 13:30:00+00:00,rule_from_official_schedule,0.3,0.2,0.3,0.09999999999999998
+EVT0037,NFP,Non-Farm Employment Change,2024-03-08 08:30:00-05:00,2024-03-08 13:30:00+00:00,rule_from_official_schedule,275.0,198.0,229.0,77.0
+EVT0038,US_CPI,CPI m/m,2024-03-12 08:30:00-04:00,2024-03-12 12:30:00+00:00,rule_from_official_schedule,0.4,0.4,0.3,0.0
+EVT0039,FOMC_RATE,Federal Funds Rate,2024-03-20 14:00:00-04:00,2024-03-20 18:00:00+00:00,recorded_and_verified,5.5,5.5,5.5,0.0
+EVT0040,NFP,Non-Farm Employment Change,2024-04-05 08:30:00-04:00,2024-04-05 12:30:00+00:00,rule_from_official_schedule,303.0,212.0,270.0,91.0
+EVT0041,US_CPI,CPI m/m,2024-04-10 08:30:00-04:00,2024-04-10 12:30:00+00:00,rule_from_official_schedule,0.4,0.3,0.4,0.10000000000000003
+EVT0042,FOMC_RATE,Federal Funds Rate,2024-05-01 14:00:00-04:00,2024-05-01 18:00:00+00:00,recorded_and_verified,5.5,5.5,5.5,0.0
+EVT0043,NFP,Non-Farm Employment Change,2024-05-03 08:30:00-04:00,2024-05-03 12:30:00+00:00,rule_from_official_schedule,175.0,238.0,315.0,-63.0
+EVT0044,US_CPI,CPI m/m,2024-05-15 08:30:00-04:00,2024-05-15 12:30:00+00:00,rule_from_official_schedule,0.3,0.4,0.4,-0.10000000000000003
+EVT0045,NFP,Non-Farm Employment Change,2024-06-07 08:30:00-04:00,2024-06-07 12:30:00+00:00,rule_from_official_schedule,272.0,182.0,165.0,90.0
+EVT0046,US_CPI,CPI m/m,2024-06-12 08:30:00-04:00,2024-06-12 12:30:00+00:00,rule_from_official_schedule,0.0,0.1,0.3,-0.1
+EVT0047,FOMC_RATE,Federal Funds Rate,2024-06-12 14:00:00-04:00,2024-06-12 18:00:00+00:00,recorded_and_verified,5.5,5.5,5.5,0.0
+EVT0048,NFP,Non-Farm Employment Change,2024-07-05 08:30:00-04:00,2024-07-05 12:30:00+00:00,rule_from_official_schedule,206.0,191.0,218.0,15.0
+EVT0049,US_CPI,CPI m/m,2024-07-11 08:30:00-04:00,2024-07-11 12:30:00+00:00,rule_from_official_schedule,-0.1,0.1,0.0,-0.2
+EVT0050,FOMC_RATE,Federal Funds Rate,2024-07-31 14:00:00-04:00,2024-07-31 18:00:00+00:00,recorded_and_verified,5.5,5.5,5.5,0.0
+EVT0051,NFP,Non-Farm Employment Change,2024-08-02 08:30:00-04:00,2024-08-02 12:30:00+00:00,rule_from_official_schedule,114.0,176.0,179.0,-62.0
+EVT0052,US_CPI,CPI m/m,2024-08-14 08:30:00-04:00,2024-08-14 12:30:00+00:00,rule_from_official_schedule,0.2,0.2,-0.1,0.0
+EVT0053,NFP,Non-Farm Employment Change,2024-09-06 08:30:00-04:00,2024-09-06 12:30:00+00:00,rule_from_official_schedule,142.0,164.0,89.0,-22.0
+EVT0054,US_CPI,CPI m/m,2024-09-11 08:30:00-04:00,2024-09-11 12:30:00+00:00,rule_from_official_schedule,0.2,0.2,0.2,0.0
+EVT0055,FOMC_RATE,Federal Funds Rate,2024-09-18 14:00:00-04:00,2024-09-18 18:00:00+00:00,recorded_and_verified,5.0,5.25,5.5,-0.25
+EVT0056,NFP,Non-Farm Employment Change,2024-10-04 08:30:00-04:00,2024-10-04 12:30:00+00:00,rule_from_official_schedule,254.0,147.0,159.0,107.0
+EVT0057,US_CPI,CPI m/m,2024-10-10 08:30:00-04:00,2024-10-10 12:30:00+00:00,rule_from_official_schedule,0.2,0.1,0.2,0.1
+EVT0058,NFP,Non-Farm Employment Change,2024-11-01 08:30:00-04:00,2024-11-01 12:30:00+00:00,rule_from_official_schedule,12.0,106.0,223.0,-94.0
+EVT0059,FOMC_RATE,Federal Funds Rate,2024-11-07 14:00:00-05:00,2024-11-07 19:00:00+00:00,recorded_and_verified,4.75,4.75,5.0,0.0
+EVT0060,US_CPI,CPI m/m,2024-11-13 08:30:00-05:00,2024-11-13 13:30:00+00:00,rule_from_official_schedule,0.2,0.2,0.2,0.0
+EVT0061,NFP,Non-Farm Employment Change,2024-12-06 08:30:00-05:00,2024-12-06 13:30:00+00:00,rule_from_official_schedule,227.0,218.0,36.0,9.0
+EVT0062,US_CPI,CPI m/m,2024-12-11 08:30:00-05:00,2024-12-11 13:30:00+00:00,rule_from_official_schedule,0.3,0.3,0.2,0.0
+EVT0063,FOMC_RATE,Federal Funds Rate,2024-12-18 14:00:00-05:00,2024-12-18 19:00:00+00:00,recorded_and_verified,4.5,4.5,4.75,0.0
+EVT0064,NFP,Non-Farm Employment Change,2025-01-10 08:30:00-05:00,2025-01-10 13:30:00+00:00,rule_from_official_schedule,256.0,164.0,212.0,92.0
+EVT0065,US_CPI,CPI m/m,2025-01-15 08:30:00-05:00,2025-01-15 13:30:00+00:00,rule_from_official_schedule,0.4,0.4,0.3,0.0
+EVT0066,FOMC_RATE,Federal Funds Rate,2025-01-29 14:00:00-05:00,2025-01-29 19:00:00+00:00,recorded_and_verified,4.5,4.5,4.5,0.0
+EVT0067,NFP,Non-Farm Employment Change,2025-02-07 08:30:00-05:00,2025-02-07 13:30:00+00:00,rule_from_official_schedule,143.0,169.0,307.0,-26.0
+EVT0068,US_CPI,CPI m/m,2025-02-12 08:30:00-05:00,2025-02-12 13:30:00+00:00,rule_from_official_schedule,0.5,0.3,0.4,0.2
+EVT0069,NFP,Non-Farm Employment Change,2025-03-07 08:30:00-05:00,2025-03-07 13:30:00+00:00,rule_from_official_schedule,151.0,159.0,125.0,-8.0
+EVT0070,US_CPI,CPI m/m,2025-03-12 08:30:00-04:00,2025-03-12 12:30:00+00:00,rule_from_official_schedule,0.2,0.3,0.5,-0.09999999999999998
+EVT0071,FOMC_RATE,Federal Funds Rate,2025-03-19 14:00:00-04:00,2025-03-19 18:00:00+00:00,recorded_and_verified,4.5,4.5,4.5,0.0
+EVT0072,NFP,Non-Farm Employment Change,2025-04-04 08:30:00-04:00,2025-04-04 12:30:00+00:00,rule_from_official_schedule,228.0,137.0,117.0,91.0
