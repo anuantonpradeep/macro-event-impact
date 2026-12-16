@@ -8,3 +8,7 @@ models:
   macro_event_impact:
     staging:
       +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

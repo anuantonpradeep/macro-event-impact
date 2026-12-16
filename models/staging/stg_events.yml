@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_events
+    description: One row per scheduled US release (NFP, CPI m/m, Fed rate decision), release time in UTC and New York.
+    columns:
+      - name: event_id
+        tests: [not_null, unique]
+      - name: event_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: [NFP, US_CPI, FOMC_RATE]
+      - name: event_name
+        tests: [not_null]
+      - name: release_utc
+        description: Release time in UTC. Must sit exactly on a 5-minute bar so it joins to stg_prices.
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              to: ref('stg_prices')
+              field: ts_utc
+      - name: release_ny
+        tests: [not_null]
+      - name: time_source
+        tests:
+          - not_null
+          - accepted_values:
+              values: [rule_from_official_schedule, recorded_and_verified]
+      - name: actual
+        tests: [not_null]
+      - name: forecast
+        tests: [not_null]
+      - name: previous
+        tests: [not_null]
+      - name: surprise
+        tests: [not_null]

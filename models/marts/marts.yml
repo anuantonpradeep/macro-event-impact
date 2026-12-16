@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: fct_event_impact
+    description: One row per event per bar (648 rows), comparing the bar's range and spread with a normal bar at the same New York clock time and bar offset.
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_events')
+              field: event_id
+      - name: event_type
+        tests: [not_null]
+      - name: bar_offset
+        tests:
+          - not_null
+          - accepted_values:
+              values: [-2, -1, 0, 1, 2, 3, 4, 5, 6]
+              quote: false
+      - name: bar_range
+        tests: [not_null]
+      - name: baseline_range
+        tests: [not_null]
+      - name: range_ratio
+        description: Bar range divided by the baseline median range. 5 means five times a normal bar.
+        tests: [not_null]
+      - name: spread
+        tests: [not_null]
+      - name: baseline_spread
+        tests: [not_null]
+      - name: spread_change
+        description: Bar spread minus the baseline median spread, in USD.
+        tests: [not_null]
+      - name: spread_ratio
+        tests: [not_null]
+
+  - name: rpt_impact_by_event_type
+    description: One row per event type and bar offset (27 rows) with the median impact across events. This feeds the charts.
+    columns:
+      - name: event_type
+        tests: [not_null]
+      - name: bar_offset
+        tests: [not_null]
+      - name: events
+        tests: [not_null]
+      - name: median_range_ratio
+        tests: [not_null]
+      - name: median_spread_change
+        tests: [not_null]

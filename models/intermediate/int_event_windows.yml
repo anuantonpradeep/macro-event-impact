@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: int_event_windows
+    description: One row per event per 5-minute bar from 2 bars before to 6 bars after the release (9 bars per event).
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_events')
+              field: event_id
+      - name: bar_offset
+        description: Bars from the release bar. 0 is the release bar, negative is before, positive is after.
+        tests:
+          - not_null
+          - accepted_values:
+              values: [-2, -1, 0, 1, 2, 3, 4, 5, 6]
+              quote: false
+      - name: ts_utc
+        tests: [not_null]
+      - name: mid_close
+        tests: [not_null]
+      - name: spread
+        tests: [not_null]

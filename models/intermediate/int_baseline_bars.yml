@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: int_baseline_bars
+    description: Normal-day gold bars at the same New York clock time as the event windows. Bars inside event windows and flat bars are excluded.
+    columns:
+      - name: release_clock_ny
+        tests: [not_null]
+      - name: bar_offset
+        tests:
+          - not_null
+          - accepted_values:
+              values: [-2, -1, 0, 1, 2, 3, 4, 5, 6]
+              quote: false
+      - name: ts_utc
+        tests: [not_null]
+      - name: baseline_date_ny
+        tests: [not_null]
+      - name: bar_range
+        tests: [not_null]
+      - name: spread
+        tests: [not_null]
+
+  - name: int_baseline
+    description: One row per release clock time and bar offset, with the median and mean bar range and spread on normal days.
+    columns:
+      - name: release_clock_ny
+        tests: [not_null]
+      - name: bar_offset
+        tests: [not_null]
+      - name: baseline_bars
+        tests: [not_null]
+      - name: median_range
+        tests: [not_null]
+      - name: median_spread
+        tests: [not_null]
