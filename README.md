@@ -3,7 +3,7 @@
 How much does gold (XAUUSD) move around scheduled US economic releases, and how much does the cost of trading rise?
 
 The releases are NFP (jobs), CPI m/m (inflation) and the Fed rate decision: 72 events from January 2023 to April 2025.
-The pipeline is dbt on DuckDB with 90 tests. `docs/PROJECT_LOG.md` records what was built, why, and what was found.
+The pipeline is dbt on DuckDB with 98 tests. `docs/PROJECT_LOG.md` records what was built, why, and what was found.
 
 ## Results
 
@@ -13,11 +13,14 @@ within about 15 minutes.
 
 ![Range as a multiple of a normal bar](docs/charts/range_ratio.png)
 
-**2. The spread is widest at the instant of the release.** In the bar that closes at the release, the spread is 2.5 to 3.4
-times normal. It is back to normal in the next bar. The spread is read at each bar's close, so a spike lasting seconds
-inside a bar cannot be seen.
+**2. The spread is widest at the instant of the release.** At the start of the release bar the spread is 2.6 to 3.2 times
+normal. At the bar's high and low it is 1.4 to 2.6 times normal, and by the bar's close it is back to 1.1 to 1.3 times.
+No reading inside the release bar is wider than the one at its start. A spike of a few seconds could still hide between
+the four readings per bar, but none shows.
 
-![Spread as a multiple of normal](docs/charts/spread_ratio.png)
+![Spread as a multiple of normal, bar by bar](docs/charts/spread_ratio.png)
+
+![Spread at four points inside the release bar](docs/charts/spread_inside_release_bar.png)
 
 **3. The surprise sets the direction of the move, not its size.** Data hotter than forecast goes with gold falling, softer
 data with gold rising. Rank correlation between surprise and the gold move in the release bar: NFP -0.73, CPI -0.76
@@ -30,7 +33,8 @@ These are associations in small samples (27 NFP, 27 CPI, 18 Fed decisions) from 
 
 ## Limits
 
-- Bars are 5 minutes, so the first minutes after a release cannot be measured.
+- Bars are 5 minutes, so the first minutes after a release cannot be measured. Inside a bar there are only four spread
+  readings (open, high, low, close), and the high and low readings are indications, not exact spreads.
 - The 08:30 baseline excludes Thursdays (weekly jobless claims) but other 08:30 releases are not in the calendar, so that
   baseline is somewhat too high and the NFP and CPI multiples are somewhat too low.
 - Details and the reasons for each choice are in `docs/PROJECT_LOG.md`.

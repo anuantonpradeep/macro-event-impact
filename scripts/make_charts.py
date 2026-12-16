@@ -124,4 +124,35 @@ fig.text(0.06, 0.04, "Move = mid close minus mid open of the 5-minute release ba
 fig.savefig(OUT / "surprise_direction.png", dpi=200)
 plt.close(fig)
 
+# Chart 4: the spread at four points inside the release bar.
+READINGS = [("open", "Start of the\nrelease bar"), ("at_low", "At the bar's\nlow"),
+            ("at_high", "At the bar's\nhigh"), ("close", "End of the\nrelease bar")]
+rows = con.execute(
+    "select event_type, reading, spread_ratio from rpt_inbar_spread where bar_offset = 0"
+).fetchall()
+ratio = {(t, r): v for t, r, v in rows}
+fig, ax = plt.subplots(figsize=(9, 5.4))
+fig.subplots_adjust(top=0.74, bottom=0.26, left=0.08, right=0.97)
+width = 0.26
+for i, (event_type, style) in enumerate(STYLE.items()):
+    xs = [k + (i - 1) * width for k in range(len(READINGS))]
+    ys = [ratio[(event_type, reading)] for reading, _ in READINGS]
+    ax.bar(xs, ys, width=width, color=style["color"], edgecolor=SURFACE, linewidth=1.5,
+           label=style["label"], zorder=3)
+ax.axhline(1, color=TEXT_2, linewidth=1, zorder=4, label="Normal spread")
+ax.set_xticks(range(len(READINGS)))
+ax.set_xticklabels([label for _, label in READINGS])
+ax.set_ylabel("Spread, times a normal spread")
+ax.set_ylim(bottom=0)
+ax.grid(axis="x", visible=False)
+ax.legend(loc="upper right", frameon=False)
+titles(fig, "Spread starts the release bar 3 times wide, normal by its close",
+       "Median spread at four points of the release bar, as a multiple of the normal spread, 72 releases.\n"
+       "The bid high and ask high may not happen at the same instant, so the high and low readings are indications.")
+fig.text(0.06, 0.04, "Open = ask open minus bid open, high = ask high minus bid high, low = ask low minus bid low, "
+         "close = ask close minus bid close.\nNFP 27 events, CPI 27, Fed decision 18.",
+         fontsize=8.5, color=TEXT_2, ha="left", va="bottom")
+fig.savefig(OUT / "spread_inside_release_bar.png", dpi=200)
+plt.close(fig)
+
 print("wrote", *sorted(p.name for p in OUT.glob("*.png")))

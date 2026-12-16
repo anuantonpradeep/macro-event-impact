@@ -131,7 +131,7 @@ York time, yet the file put it at 15:30. Two causes:
 - These multiples are smaller than the 11x, 10x and 7x in Step 2. Step 2 was a quick check against the prior hour, to prove
   the release times were right. The numbers here use the proper same-time-of-day baseline, so use these.
 - Spread: 2.5 to 3.4 times normal in the bar that closes at the release (bar -1), and back to 1.1 to 1.3 times in the
-  release bar. The spread is read at each bar's close, so a spike lasting only seconds inside a bar cannot be seen.
+  release bar. The spread is read at each bar's close. Step 11 looks inside the bar.
 - 19 tests.
 
 ## Step 9 - Surprise analysis (2026-12-16)
@@ -161,6 +161,28 @@ York time, yet the file put it at 15:30. Two causes:
   separation. Orange and aqua are low contrast on white, so every line is labelled directly and has its own marker shape.
 - Each chart was rendered and looked at. This caught a cut-off title and labels sitting on lines.
 
+## Step 11 - Spread inside the release bar (2026-12-16)
+
+- Question: the spread so far is read at each bar's close. Could a spike inside the release bar be hidden?
+- Each bar has bid and ask open, high, low and close, so there are four spread readings per bar: open (ask open minus bid
+  open), at the high (ask high minus bid high), at the low (ask low minus bid low) and close. The bid high and the ask high
+  may not happen at the same instant, so the high and low readings are indications, not exact spreads.
+- `rpt_inbar_spread` (108 rows: 3 event types, 9 bars, 4 readings) compares each reading with the same reading on baseline days.
+  A test checks that its close reading equals the close spread already in `rpt_impact_by_event_type`. 8 tests, 98 in total.
+- Release bar, as a multiple of a normal spread:
+
+  | Event | Start of bar | At the low | At the high | Close |
+  |---|---|---|---|---|
+  | NFP | 2.7x | 2.3x | 1.9x | 1.2x |
+  | CPI m/m | 2.6x | 2.6x | 1.4x | 1.1x |
+  | Fed rate decision | 3.2x | 2.3x | 1.8x | 1.3x |
+
+- The start of the release bar agrees with the close of the bar before it (correlation 0.94), so both describe the release
+  instant. The spread is widest there, stays elevated while the price moves fast, and is back to normal by the close.
+  No reading inside the release bar is wider than the one at its start.
+- Still possible: a spike of a few seconds between readings. None shows in these data.
+- Fourth chart: `docs/charts/spread_inside_release_bar.png`.
+
 ## Talking points
 - "I tested the calendar before trusting it, found that most event times were placeholders, repaired them from the
   official schedule, and proved the repair with tests and with the market's own reaction."
@@ -173,13 +195,13 @@ York time, yet the file put it at 15:30. Two causes:
   the better one and wrote down why they differ."
 
 ## Limits
-- 5-minute bars only. The first minutes after a release cannot be measured, and a short spread spike inside a bar is invisible.
+- 5-minute bars only. The first minutes after a release cannot be measured, and a very short spread spike between the four
+  readings in a bar would not show.
 - The 08:30 baseline is too high because other 08:30 releases (Friday and others) are not in the calendar.
 - 27 NFP, 27 CPI and 18 Fed events, from January 2023 to April 2025.
 - Fed decisions have almost no surprise, so the surprise analysis covers NFP and CPI only.
 - The calendar dataset is for educational and research use. Check its terms before the repository goes public.
 
 ## Next
-1. Check the in-bar spread: use each bar's highest ask minus lowest bid to see whether the spread widens inside the release bar.
-2. Add the other 08:30 US releases to the calendar and exclude them from the baseline.
-3. Add Nasdaq and compare it with gold.
+1. Add the other 08:30 US releases to the calendar and exclude them from the baseline.
+2. Add Nasdaq and compare it with gold.

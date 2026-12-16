@@ -94,3 +94,22 @@ models:
           - unique
       - name: events
         tests: [not_null]
+
+  - name: rpt_inbar_spread
+    description: Four readings of the spread inside each bar (open, at the high, at the low, close) by event type and bar offset, against a normal day. 108 rows.
+    columns:
+      - name: event_type
+        tests: [not_null]
+      - name: bar_offset
+        tests: [not_null]
+      - name: reading
+        tests:
+          - not_null
+          - accepted_values:
+              values: [open, at_high, at_low, close]
+      - name: median_spread
+        tests: [not_null]
+      - name: baseline_spread
+        tests: [not_null]
+      - name: spread_ratio
+        tests: [not_null]
