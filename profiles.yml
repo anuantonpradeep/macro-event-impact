@@ -1,0 +1,6 @@
+macro_event_impact:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/macro.duckdb

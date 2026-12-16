@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_prices
+    description: One row per 5-minute gold bar (UTC), bid and ask joined, with mid price and spread.
+    columns:
+      - name: ts_utc
+        tests: [not_null, unique]
+      - name: bid_open
+        tests: [not_null]
+      - name: bid_high
+        tests: [not_null]
+      - name: bid_low
+        tests: [not_null]
+      - name: bid_close
+        tests: [not_null]
+      - name: ask_open
+        tests: [not_null]
+      - name: ask_high
+        tests: [not_null]
+      - name: ask_low
+        tests: [not_null]
+      - name: ask_close
+        tests: [not_null]
+      - name: mid_close
+        tests: [not_null]
+      - name: spread
+        tests: [not_null]

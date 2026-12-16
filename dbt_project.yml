@@ -1,0 +1,10 @@
+name: macro_event_impact
+version: "1.0.0"
+profile: macro_event_impact
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  macro_event_impact:
+    staging:
+      +materialized: view

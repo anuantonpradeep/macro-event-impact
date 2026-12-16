@@ -6,3 +6,6 @@ target/
 logs/
 __pycache__/
 .DS_Store
+.venv/
+dbt_packages/
+.user.yml

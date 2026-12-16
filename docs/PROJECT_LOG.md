@@ -61,3 +61,34 @@ York time, yet the file put it at 15:30. Two causes:
 1. Load the raw prices and clean events into DuckDB, plus a scripted price data-quality report.
 2. dbt models: staging, event windows, same-time-of-day baseline, impact measures, surprise analysis.
 3. Charts, README and GitHub repository (personal account anuantonpradeep). Nasdaq added after gold works.
+
+## Step 3 - Flat-bar check and DuckDB load (2026-12-10)
+
+- Flat-bar check: for all 72 events, none of the bars from 2 before to 6 after the release is flat or missing.
+  Median bar range jumps from about 1.3-2.4 USD just before the release to about 10-16 USD in the release bar,
+  and decays over the next 6 bars. So volatility numbers at release time are trustworthy.
+- `scripts/load_duckdb.py` lands the data in `data/macro.duckdb` (git-ignored) as `raw.prices_bid`,
+  `raw.prices_ask` (epoch ms converted to UTC timestamps) and `raw.events`. It has 6 sanity checks, all passing.
+- Limit to remember: 5-minute bars only, so the first minutes after a release cannot be measured precisely.
+- Next: dbt project (staging, event windows, same-time-of-day baseline, impact measures).
+
+## Step 4 - dbt project and the staging model (2026-12-10)
+
+- Set up dbt (dbt-core + dbt-duckdb) in a virtual environment (`.venv`, git-ignored). Versions are pinned in
+  `requirements.txt`. The dbt project lives at the repo root; `profiles.yml` uses the relative path
+  `data/macro.duckdb`, so dbt is run from the repo root with no hardcoded paths.
+- Declared the raw tables as dbt sources (`models/staging/sources.yml`) so dbt tracks where data comes from.
+- Built `stg_prices` (a view, one row per 5-minute bar): bid and ask joined on timestamp, mid price for open, high,
+  low and close, `spread` = ask close - bid close, and an `is_flat_bar` flag.
+  - Decision: flat bars are flagged, never deleted. The baseline model will decide what to exclude.
+  - Decision: mid high/low is the average of the bid and ask extremes. It is an approximation, fine for comparing
+    5-minute ranges.
+  - Decision: inner join, because the load step already proved both files have identical timestamps. The tests
+    would catch it if that stopped being true.
+- Tests (13, all pass): not-null on the timestamp and every price column, unique timestamp, and a custom test that
+  ask is never below bid on open, high, low and close.
+- Checked: 204,245 rows, 19.4% flat bars, median spread 0.38, mid always between bid and ask. All match the earlier
+  price checks.
+- How to run: `.venv/bin/dbt run` then `.venv/bin/dbt test` from the repo root.
+- Next model: `stg_events` (clean the 72 events, rename columns), then the event-window model that lines each
+  release up with the bars from 2 before to 6 after it.
