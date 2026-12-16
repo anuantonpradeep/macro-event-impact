@@ -48,3 +48,49 @@ models:
         tests: [not_null]
       - name: median_spread_change
         tests: [not_null]
+
+  - name: fct_event_surprise
+    description: One row per event (72 rows) with the surprise (actual minus forecast) next to gold's reaction in the release bar and the first 30 minutes.
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              to: ref('stg_events')
+              field: event_id
+      - name: surprise
+        tests: [not_null]
+      - name: surprise_group
+        tests:
+          - not_null
+          - accepted_values:
+              values: [in line, above forecast, below forecast]
+      - name: release_range_ratio
+        tests: [not_null]
+      - name: release_move
+        description: Mid price change over the release bar in USD, positive means gold rose.
+        tests: [not_null]
+      - name: move_30m
+        description: Mid price change from the release bar open to the close of bar +5 in USD.
+        tests: [not_null]
+
+  - name: rpt_surprise_by_group
+    description: Median reaction by event type and surprise group (below, in line, above forecast).
+    columns:
+      - name: event_type
+        tests: [not_null]
+      - name: surprise_group
+        tests: [not_null]
+      - name: events
+        tests: [not_null]
+
+  - name: rpt_surprise_correlation
+    description: Spearman rank correlation between surprise and gold's reaction per event type. Null when there are fewer than 5 different surprise values (the Fed decision).
+    columns:
+      - name: event_type
+        tests:
+          - not_null
+          - unique
+      - name: events
+        tests: [not_null]

@@ -1,0 +1,10 @@
+Spearman rank correlation with a permutation test (20000 shuffles, seed 1)
+p = share of shuffles with a correlation at least as strong (counted as (hits + 1) / (shuffles + 1))
+
+event    events  question                              rho         p
+NFP          27  size of surprise vs range ratio      0.05    0.8171
+NFP          27  surprise vs move in release bar     -0.73   <0.0001
+NFP          27  surprise vs move in first 30 min    -0.63    0.0004
+US_CPI       27  size of surprise vs range ratio      0.38    0.0507
+US_CPI       27  surprise vs move in release bar     -0.76   <0.0001
+US_CPI       27  surprise vs move in first 30 min    -0.54    0.0031
